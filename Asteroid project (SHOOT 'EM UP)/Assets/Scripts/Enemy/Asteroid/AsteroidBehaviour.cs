@@ -12,19 +12,60 @@ public class AsteroidBehaviour : MonoBehaviour
 
     private float speed; // Cкорость движения
     private float speedRotation; // Cкорость вращения
+    private float scale; // Размер
+    private float lifeTime; // Время жизни
+
     private Rigidbody2D rb;
+    private bool isDead = false;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         speed = Random.Range(minSpeed, maxSpeed);
-        speedRotation = Random.Range(minRotation, maxRotation);
+        speedRotation = Random.Range(minRotation, maxRotation) * (Random.value < 0.5f ? -1f : 1f);
+        scale = Random.Range(minScale, maxScale);
+
+        maxLifetime = 9f / speed + scale + 4f;
+        Debug.Log(maxLifetime);
+
+        transform.localScale = new Vector3(scale, scale, 1f);
     }
 
     private void FixedUpdate()
     {
         rb.MovePosition(rb.position + Vector2.down * speed * Time.fixedDeltaTime);
-        transform.Rotate(0f, 0f, speedRotation * Time.fixedDeltaTime);
+        rb.MoveRotation(rb.rotation + speedRotation * Time.fixedDeltaTime);
+    }
+
+    private void Update()
+    {
+        CheckLife();
+        Die();
+    }
+
+    private void OnTriggerEnter2D(Collider2D collider2)
+    {
+        if (collider2.CompareTag("Player"))
+        {
+            isDead = true;
+        }
+    }
+
+    private void CheckLife()
+    {
+        lifeTime += Time.deltaTime;
+        if (lifeTime >= maxLifetime)
+        {
+            isDead = true;
+        }
+    }
+
+    private void Die()
+    {
+        if (isDead)
+        {
+            Destroy(gameObject);
+        }
     }
 
 }

@@ -201,11 +201,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidBehaviour
   minSpeed: 1
-  maxSpeed: 7
-  minRotation: 10
+  maxSpeed: 6
+  minRotation: 15
   maxRotation: 50
   minScale: 1
-  maxScale: 5
+  maxScale: 3
   health: 10
   scoreValue: 10
   maxLifetime: 2
