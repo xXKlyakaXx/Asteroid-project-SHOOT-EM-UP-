@@ -85,4 +85,47 @@ public class PlayerBehavior : MonoBehaviour
     {
         GameObject laser = Instantiate(laserPrefab, ammoSpawn.position, ammoSpawn.rotation);
     }
+        
+        
+    private bool isDying;
+    // Что то вроед флажка для икла и коробля
+
+    private void OnTriggerEnter2D(Collider2D other)
+        //ТРигерт в момент касания предметов.Вроде должен один раз вызываться 
+    {
+        if (other.CompareTag("Enemy") && !isDying)
+            //Тег врага и Логический оператор и
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        isDying = true;
+        StartCoroutine(Blink());
+        // НЕ останавливает корабль.(Чтобы когда мигаля,не замирал и продолжал двигаться)
+    }
+
+    private System.Collections.IEnumerator Blink()
+        //Чтобы не  добавлять это в начало файла(Нашла в интернете)
+    {
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        //Компонент который позволяет видеть нам корабль(Можно сделать неведмкой)
+
+        for (int i = 0; i < 3; i++)
+            // Цикл на трр повтора мигания
+        {
+            sr.enabled = false;
+            yield return new WaitForSeconds(0.1f);
+            // скрыть корабль и показать через...
+            sr.enabled = true;
+            yield return new WaitForSeconds(0.1f);
+            //Показывает корабль 
+        }
+
+        isDying = false;
+        // Прекращения цикла,корабль снова можно бить палками.
+    }
+
 }
