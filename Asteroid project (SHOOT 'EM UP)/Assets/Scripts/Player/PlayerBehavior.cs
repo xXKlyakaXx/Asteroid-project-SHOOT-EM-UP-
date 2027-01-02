@@ -13,6 +13,11 @@ public class PlayerBehavior : MonoBehaviour
     [SerializeField] private Transform ammoSpawn3;
     [SerializeField] private float fireIntervalLaser = 10f; // Скорость выстрелов лазером
 
+    [Header("The health of the ship")]
+    [SerializeField] private int health = 3;//Здоровье коробля
+    
+
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private InputAction moveAction;
@@ -102,6 +107,22 @@ public class PlayerBehavior : MonoBehaviour
 
     private void Die()
     {
+        health = health - 1//Отнимается одно сердце
+            if (health > 0)
+        {
+            isDying = true;// не умирает
+            StartCoroutine(Blink());// Мигание при столкновении
+        }
+            else (health = 0)
+                
+
+        
+        
+
+
+
+
+
         isDying = true;
         StartCoroutine(Blink());
         // НЕ останавливает корабль.(Чтобы когда мигаля,не замирал и продолжал двигаться)
@@ -126,6 +147,7 @@ public class PlayerBehavior : MonoBehaviour
 
         isDying = false;
         // Прекращения цикла,корабль снова можно бить палками.
+
     }
 
 }
